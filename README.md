@@ -6,6 +6,19 @@ Independent research into **Apple Neural Engine execution, Core ML compilation, 
 
 **ORCID:** [0009-0003-4026-8212](https://orcid.org/0009-0003-4026-8212) · **Citable records:** [ANE Research Records, all versions, DOI 10.5281/zenodo.23798036](https://doi.org/10.5281/zenodo.23798036) · **Organization:** [github.com/macbrainslabs](https://github.com/macbrainslabs)
 
+## Latest: same Neural Engine program, no Core ML (December 2026)
+
+I ran the exact program my compiler (ANEC) builds for the Neural Engine through two drivers: Core ML, and a direct driver that skips it. Same compiled LFM3 program (strict LUT4), one A18 Pro.
+
+- **Same outputs.** Byte-for-byte identical on every case I ran, across 256, 1,024 and 2,048 context plans. Proven for those cases, not a general equivalence proof.
+- **Faster per call.** 5 to 8% on the bandwidth-bound FP16 layers, 16 to 19% on short LUT4 calls. On battery, not seat-graded.
+- **The gap grows with context.** Decode step: −1.6% at 256, +3.5% at 512, +7.3% at 1,024, +17% at 2,048. Those runs weren't seat-valid.
+- **The run I'd rank:** +10.7% per step at 1,024 context, 43.38 vs 39.19 step-derived tok/s, direct driver won all 5 alternating pairs. Seat-valid for performance, not for thermals.
+
+These are step-derived rates, not wall-clock tokens per second. The direct path has no compile cache yet (27.8 s to open a segment vs 0.7 s for Core ML) and doesn't do prefill or speculative decode. Promising, not qualified. Core ML is still my production backend.
+
+**[Read the full note, N/006](https://macbrainslabs.org/notes/native-backend/)**
+
 ## Published research records
 
 Each record is a tagged release of [macbrainslabs/ane-research-records](https://github.com/macbrainslabs/ane-research-records) with its own Zenodo version DOI. Current verification status for every record is on [Publications](https://macbrainslabs.org/publications/).
